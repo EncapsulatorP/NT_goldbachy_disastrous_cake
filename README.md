@@ -86,10 +86,12 @@ python modules/modular_forms/04_niebur_1975_formula.py --n 1 --kmax 30
 (n−1) τ(n) = −24 Σ_{m=1}^{n-1} σ₁(m) τ(n−m),   τ(1) = 1
 ```
 
-Prints the full table `τ(1) … τ(n)`.
+Exports JSON under `outputs/ramanujan_tau/`. By default the payload includes the full table
+`τ(1) … τ(n)`; use `--value-only` to export just `τ(n)`.
 
 ```bash
-python modules/modular_forms/05_ramanujan_tau.py --n 20
+python -m modules.modular_forms.05_ramanujan_tau --n 20 --stdout
+python -m modules.modular_forms.05_ramanujan_tau --n 100000 --value-only
 ```
 
 ---
