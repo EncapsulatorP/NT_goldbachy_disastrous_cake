@@ -9,10 +9,10 @@ Extensions:
 This is a numerical toy model, not a rigorous geometric flow solver.
 
 Usage:
-    python 06_ricci_flow_ramanujan_inverse_tetration.py --mode ricci --n 15 --steps 500 --dt 0.005
-    python 06_ricci_flow_ramanujan_inverse_tetration.py --mode shapiro --depth 8
-    python 06_ricci_flow_ramanujan_inverse_tetration.py --mode tower --p 3 --k 5 --depth 6
-    python 06_ricci_flow_ramanujan_inverse_tetration.py --mode hybrid --n 20 --p 3 --k 6 --depth 5 --plot
+    python modules/dynamical_models/13_shapiro_ricci_gracefully_redone.py --mode ricci --n 15 --steps 500 --dt 0.005
+    python modules/dynamical_models/13_shapiro_ricci_gracefully_redone.py --mode shapiro --depth 8
+    python modules/dynamical_models/13_shapiro_ricci_gracefully_redone.py --mode tower --p 3 --k 5 --depth 6
+    python modules/dynamical_models/13_shapiro_ricci_gracefully_redone.py --mode hybrid --n 20 --p 3 --k 6 --depth 5 --plot
 """
 
 from __future__ import annotations

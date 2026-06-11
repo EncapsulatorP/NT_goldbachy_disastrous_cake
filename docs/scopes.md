@@ -120,7 +120,7 @@ main term, i.e., the condition $\mathfrak{S}(N) \gg 1$.
 ### 5.1 The τ-Weighted Goldbach Sum
 
 Let $\tau(n)$ be the Ramanujan tau function (Fourier coefficients of $\Delta$,
-computed in `05_ramanujan_tau.py`).  Define the **τ-weighted Goldbach count**:
+computed in `modules/modular_forms/05_ramanujan_tau.py`).  Define the **τ-weighted Goldbach count**:
 
 $$G_\tau(N) = \sum_{\substack{p + q = N \\ p,\, q \text{ prime}}} \tau(p)\, \tau(q)$$
 
@@ -209,13 +209,13 @@ exactly mirroring the unweighted ratio $G(N)/\pi_2(N/2) \to \mathfrak{S}(N)$.
 
 | Script | Role in this scope |
 |--------|--------------------|
-| `05_ramanujan_tau.py` | Computes $\tau(n)$ needed for $G_\tau$ and $\Pi_\tau$ |
-| `03_modular_discriminant.py` | $\Delta(\tau) = \sum \tau(n) q^n$ — the generating form |
-| `07_euler_product.py` | Euler product for $\zeta(s)$; replace with $L(s,\Delta)$ for the τ-version |
-| `04_niebur_1975_formula.py` | Kloosterman–Bessel method generalizes to $L(s,\Delta)$ coefficients |
-| `09_prime_power_padic.py` | $v_p$ needed for the local factors in $\mathfrak{S}(N)$ and $\mathfrak{S}_\tau(N)$ |
-| `10_coprime_pairs.py` | Euler φ sieve underlies the local density $\beta_p(N)$ computation |
-| `12_lychrel_diophantine.py` | Primitive root anticomplement structure is the finite-field shadow of the local factor $\frac{p-1}{p-2}$ in $\mathfrak{S}(N)$ |
+| `modules/modular_forms/05_ramanujan_tau.py` | Computes $\tau(n)$ needed for $G_\tau$ and $\Pi_\tau$ |
+| `modules/modular_forms/03_modular_discriminant.py` | $\Delta(\tau) = \sum \tau(n) q^n$ — the generating form |
+| `modules/arithmetic_functions/07_euler_product.py` | Euler product for $\zeta(s)$; replace with $L(s,\Delta)$ for the τ-version |
+| `modules/modular_forms/04_niebur_1975_formula.py` | Kloosterman–Bessel method generalizes to $L(s,\Delta)$ coefficients |
+| `modules/arithmetic_functions/09_prime_power_padic.py` | $v_p$ needed for the local factors in $\mathfrak{S}(N)$ and $\mathfrak{S}_\tau(N)$ |
+| `modules/counting/10_coprime_pairs.py` | Euler φ sieve underlies the local density $\beta_p(N)$ computation |
+| `modules/diophantine/12_lychrel_diophantine.py` | Primitive root anticomplement structure is the finite-field shadow of the local factor $\frac{p-1}{p-2}$ in $\mathfrak{S}(N)$ |
 
 ---
 
@@ -225,7 +225,7 @@ exactly mirroring the unweighted ratio $G(N)/\pi_2(N/2) \to \mathfrak{S}(N)$.
    $G_\tau(N)/N^{11}$ and verify convergence to $2C_2^{(\tau)} \mathfrak{S}_\tau(N)/(\ln N)^2$.
 
 2. **Compute $C_2^{(\tau)}$ numerically** — truncated Euler product over primes $p \leq P$
-   using `tau_values_up_to(P)` from `05_ramanujan_tau.py`.
+   using `tau_values_up_to(P)` from `modules/modular_forms/05_ramanujan_tau.py`.
 
 3. **Plot the splitting ratio** $G_\tau(N) / G(N)$ against $N^{11}$ to isolate the
    τ-eigenvalue contribution and compare to the Deligne bound.
@@ -235,6 +235,6 @@ exactly mirroring the unweighted ratio $G(N)/\pi_2(N/2) \to \mathfrak{S}(N)$.
    symmetric power L-functions $\text{Sym}^k L(s, \Delta)$.
 
 5. **Lychrel–Goldbach bridge** — since the local factor $\frac{p-1}{p-2}$ in $\mathfrak{S}(N)$
-   equals the ratio of primitive root density corrections in `12_lychrel_diophantine.py`,
+   equals the ratio of primitive root density corrections in `modules/diophantine/12_lychrel_diophantine.py`,
    one can study whether Lychrel trajectory lengths in base $p$ correlate with the
    magnitude of the local Goldbach amplification at that prime.

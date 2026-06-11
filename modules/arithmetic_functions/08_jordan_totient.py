@@ -4,7 +4,7 @@
 J_k(n) = n^k * prod_{p|n}(1 - p^{-k})
 
 Usage:
-  python 08_jordan_totient.py --n 60 --k 2
+  python modules/arithmetic_functions/08_jordan_totient.py --n 60 --k 2
 """
 
 from __future__ import annotations

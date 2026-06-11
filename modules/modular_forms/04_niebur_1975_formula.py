@@ -9,7 +9,7 @@ c(n) ~= (2*pi/sqrt(n)) * sum_{k=1..K} (A_k(n)/k) * I1(4*pi*sqrt(n)/k)
 where A_k(n) is implemented via a Kloosterman-type exponential sum.
 
 Usage:
-  python 04_niebur_1975_formula.py --n 1 --kmax 30
+  python modules/modular_forms/04_niebur_1975_formula.py --n 1 --kmax 30
 """
 
 from __future__ import annotations

@@ -2,8 +2,8 @@
 01) Euler gamma function on R and C.
 
 Usage:
-  python 01_euler_gamma_complex_real.py --real 5.5
-  python 01_euler_gamma_complex_real.py --complex 0.5 1.25
+  python modules/special_functions/01_euler_gamma_complex_real.py --real 5.5
+  python modules/special_functions/01_euler_gamma_complex_real.py --complex 0.5 1.25
 """
 
 from __future__ import annotations

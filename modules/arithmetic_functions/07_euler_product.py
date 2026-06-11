@@ -4,7 +4,7 @@
 zeta(s) = prod_{p prime} 1/(1 - p^{-s}) for Re(s) > 1.
 
 Usage:
-  python 07_euler_product.py --sre 2.0 --sim 0.0 --pmax 1000
+  python modules/arithmetic_functions/07_euler_product.py --sre 2.0 --sim 0.0 --pmax 1000
 """
 
 from __future__ import annotations

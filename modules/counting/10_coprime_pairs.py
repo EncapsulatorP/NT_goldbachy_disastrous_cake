@@ -5,7 +5,7 @@ Counts ordered pairs (a,b) with gcd(a,b)=1.
 Also optionally prints first few pairs.
 
 Usage:
-  python 10_coprime_pairs.py --n 20 --sample 20
+  python modules/counting/10_coprime_pairs.py --n 20 --sample 20
 """
 
 from __future__ import annotations

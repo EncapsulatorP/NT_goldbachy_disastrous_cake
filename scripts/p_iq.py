@@ -501,7 +501,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--eps-max-power", type=int, default=18, help="end epsilon at 2^-k")
     parser.add_argument("--tau-limit", type=int, default=1_000, help="compute tau(n) up to this limit; 0 disables")
     parser.add_argument("--preview", type=int, default=12, help="number of rows included in JSON preview")
-    parser.add_argument("--out-dir", type=str, default="", help="optional output directory for JSON/CSV files")
+    parser.add_argument(
+        "--out-dir",
+        type=str,
+        default="",
+        help="optional output directory for JSON/CSV files, e.g. outputs/prime_shadow",
+    )
     return parser
 
 

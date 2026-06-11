@@ -9,10 +9,10 @@ an inverse-tetration-like term (iterated-log proxy), extended with:
 This is a numerical toy model, not a rigorous geometric Ricci flow solver.
 
 Usage examples:
-    python 06_ricci_flow_ramanujan_inverse_tetration.py --mode ricci --n 15
-    python 06_ricci_flow_ramanujan_inverse_tetration.py --mode shapiro --depth 8
-    python 06_ricci_flow_ramanujan_inverse_tetration.py --mode tower --p 3 --k 5 --depth 4
-    python 06_ricci_flow_ramanujan_inverse_tetration.py --mode hybrid --n 15 --p 3 --k 5 --depth 4
+    python modules/dynamical_models/06_ricci_flow_ramanujan_inverse_tetration.py --mode ricci --n 15
+    python modules/dynamical_models/06_ricci_flow_ramanujan_inverse_tetration.py --mode shapiro --depth 8
+    python modules/dynamical_models/06_ricci_flow_ramanujan_inverse_tetration.py --mode tower --p 3 --k 5 --depth 4
+    python modules/dynamical_models/06_ricci_flow_ramanujan_inverse_tetration.py --mode hybrid --n 15 --p 3 --k 5 --depth 4
 """
 
 from __future__ import annotations

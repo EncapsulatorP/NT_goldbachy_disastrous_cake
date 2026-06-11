@@ -18,9 +18,9 @@ Notes:
   algebraic extension towers K_n = Q_p(Lambda_n).
 
 Usage examples:
-  python 11_shapiro_branching.py --mode shapiro --depth 8 --base 2 --root-order 4
-  python 11_shapiro_branching.py --mode lt-tower --p 3 --k 5 --depth 4 --seed 0
-  python 11_shapiro_branching.py --mode compare --depth 8 --p 3 --k 5
+  python modules/dynamical_models/11_shapiro_branching.py --mode shapiro --depth 8 --base 2 --root-order 4
+  python modules/dynamical_models/11_shapiro_branching.py --mode lt-tower --p 3 --k 5 --depth 4 --seed 0
+  python modules/dynamical_models/11_shapiro_branching.py --mode compare --depth 8 --p 3 --k 5
 """
 
 from __future__ import annotations

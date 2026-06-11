@@ -26,11 +26,11 @@ Three implementations:
   cancel      Mode-by-mode decomposition showing which pairs cancel and which survive
 
 Usage:
-  python little_brun.py                          # all demos, N=100, nmax=500
-  python little_brun.py --N 50 --cancel --plot
-  python little_brun.py --nmax 2000 --fft
-  python little_brun.py --ortho
-  python little_brun.py --N 200 --quadrature --M 500
+  python scripts/little_brun.py                          # all demos, N=100, nmax=500
+  python scripts/little_brun.py --N 50 --cancel --plot
+  python scripts/little_brun.py --nmax 2000 --fft
+  python scripts/little_brun.py --ortho
+  python scripts/little_brun.py --N 200 --quadrature --M 500
 """
 
 from __future__ import annotations
@@ -354,10 +354,10 @@ def main() -> None:
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(
             "Examples:\n"
-            "  python little_brun.py                        # all demos, N=100\n"
-            "  python little_brun.py --N 50 --cancel --plot\n"
-            "  python little_brun.py --nmax 2000 --fft\n"
-            "  python little_brun.py --ortho\n"
+            "  python scripts/little_brun.py                        # all demos, N=100\n"
+            "  python scripts/little_brun.py --N 50 --cancel --plot\n"
+            "  python scripts/little_brun.py --nmax 2000 --fft\n"
+            "  python scripts/little_brun.py --ortho\n"
         ),
     )
     parser.add_argument(

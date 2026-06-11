@@ -6,7 +6,7 @@ Uses recurrence from q*d/dq log(Delta) = E2:
 with tau(1)=1.
 
 Usage:
-  python 05_ramanujan_tau.py --n 20
+  python modules/modular_forms/05_ramanujan_tau.py --n 20
 """
 
 from __future__ import annotations

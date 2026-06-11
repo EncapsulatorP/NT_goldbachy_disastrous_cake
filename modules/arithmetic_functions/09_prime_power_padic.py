@@ -2,7 +2,7 @@
 09) Prime power decomposition and p-adic valuation v_p(n).
 
 Usage:
-  python 09_prime_power_padic.py --n 7560 --p 3
+  python modules/arithmetic_functions/09_prime_power_padic.py --n 7560 --p 3
 """
 
 from __future__ import annotations

@@ -17,11 +17,11 @@ Stops when a palindrome is reached in base p or max_steps exceeded.  Each step i
 annotated with: p-adic valuation, primality, and discrete log mod p (for p <= 10000).
 
 Usage:
-  python 12_lychrel_diophantine.py --p 7 --g 3
-  python 12_lychrel_diophantine.py --p 13 --find-root --steps 200 --verbose
-  python 12_lychrel_diophantine.py --p 7 --g 3 --extra 196
-  python 12_lychrel_diophantine.py --p 31 --find-root --steps 1000 --verbose
-  python 12_lychrel_diophantine.py --p 97 --find-root --steps 2000
+  python modules/diophantine/12_lychrel_diophantine.py --p 7 --g 3
+  python modules/diophantine/12_lychrel_diophantine.py --p 13 --find-root --steps 200 --verbose
+  python modules/diophantine/12_lychrel_diophantine.py --p 7 --g 3 --extra 196
+  python modules/diophantine/12_lychrel_diophantine.py --p 31 --find-root --steps 1000 --verbose
+  python modules/diophantine/12_lychrel_diophantine.py --p 97 --find-root --steps 2000
 """
 
 from __future__ import annotations

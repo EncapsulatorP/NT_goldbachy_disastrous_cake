@@ -1,7 +1,7 @@
 """
 13) Goldbach threshold analysis: corrected goldie scatter and goldy minor-arc score.
 
-Reproduces and fixes the two diagnostic plots (goldie_to_fix.png, goldy_to_fix.png).
+Reproduces and fixes the two diagnostic plots (outputs/plots/goldie_to_fix.png, outputs/plots/goldy_to_fix.png).
 
 GOLDIE — two-panel scatter analysis matching the original image structure:
 
@@ -35,10 +35,10 @@ Threshold improvements:
 Needs matplotlib only for --plot; all analysis runs without it.
 
 Usage:
-  python 13_goldbach_thresholds.py --nmax 40000 --mode both
-  python 13_goldbach_thresholds.py --nmax 10000 --mode goldie --plot
-  python 13_goldbach_thresholds.py --nmax 40000 --mode goldy --nmin 1000 --plot
-  python 13_goldbach_thresholds.py --nmax 40000 --mode both --c2-pmax 200000 --plot
+  python modules/goldbach/13_goldbach_thresholds.py --nmax 40000 --mode both
+  python modules/goldbach/13_goldbach_thresholds.py --nmax 10000 --mode goldie --plot
+  python modules/goldbach/13_goldbach_thresholds.py --nmax 40000 --mode goldy --nmin 1000 --plot
+  python modules/goldbach/13_goldbach_thresholds.py --nmax 40000 --mode both --c2-pmax 200000 --plot
 """
 
 from __future__ import annotations
@@ -220,7 +220,7 @@ def goldie_analysis(
     plot: bool,
 ) -> None:
     """
-    Two-panel goldie analysis matching goldie_to_fix.png structure.
+    Two-panel goldie analysis matching outputs/plots/goldie_to_fix.png structure.
 
     LEFT  (broken): log Phi(x) vs log(3x^2/pi^2) — cumulative totient vs its
           asymptotic, both scale as 2*log(x)+const → r = 1.00000 exactly.
@@ -330,7 +330,7 @@ def goldy_analysis(
     plot: bool,
 ) -> None:
     """
-    Two-panel goldy analysis matching goldy_to_fix.png structure.
+    Two-panel goldy analysis matching outputs/plots/goldy_to_fix.png structure.
 
     A(N) = (G(N) - S(N)*N/(ln N)^2) / (S(N)*N/(ln N)^2)
 
