@@ -1,1 +1,2 @@
 
+python3 coupling_vs_magnitude_approaches_towers_versions.py --number 9870654321  --base 6 --iterations 8   --curve-fn signflip   --out outputs/json/tower_versions_9870654321.json
