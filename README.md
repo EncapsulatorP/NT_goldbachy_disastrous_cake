@@ -8,6 +8,7 @@ The reusable theory modules now live under `modules/`, standalone tools under `s
 ## Conventions
 
 - Python 3.10+, no external dependencies unless noted.
+- `mpmath` is required for the Riemann zeta zero tooling under `modules/riemann_zeta/` and `scripts/riemann_zeta_zeros.py`.
 - All complex-valued functions accept `--re` / `--im` for `Re(τ)`, `Im(τ)`.
 - Euler products and q-series use explicit truncation (`--terms`, `--pmax`, `--kmax`).
 - Scripts that involve modular forms assume `Im(τ) > 0`.
@@ -122,6 +123,22 @@ python modules/arithmetic_functions/07_euler_product.py --sre 2.0 --sim 0.0 --pm
 
 ---
 
+### Riemann Zeta Zeros
+**Files:** `modules/riemann_zeta/`, `scripts/riemann_zeta_zeros.py`
+
+Reusable helpers for Hardy's `Z(t)`, Siegel's `θ(t)`, Gram points, interval scans on
+the critical line, `n`th-zero queries, and a small trivial-zero checker. The scan path
+uses Hardy-`Z` sign changes with recursive subdivision and verifies counts against
+`mpmath.nzeros`.
+
+```bash
+python scripts/riemann_zeta_zeros.py nth --start 1 --count 3 --stdout
+python scripts/riemann_zeta_zeros.py scan --tmax 30 --stdout
+python scripts/riemann_zeta_zeros.py trivial --count 6 --stdout
+```
+
+---
+
 ### 08 — Jordan Totient Function
 **File:** `modules/arithmetic_functions/08_jordan_totient.py`
 
@@ -214,6 +231,7 @@ python modules/diophantine/12_lychrel_diophantine.py --p 31 --find-root --extra 
 
 - `scripts/little_brun.py` — Fourier-orthogonality Goldbach demonstrations; related plot artifacts live under `outputs/plots/`
 - `scripts/p_iq.py` — q+i·p prime-shadow observer with optional JSON/CSV export
+- `scripts/riemann_zeta_zeros.py` — Hardy-`Z` interval scans, `n`th-zero queries, and trivial-zero checks
 
 See `docs/scopes.md` for the research scope connecting these modules to the
 Goldbach–twin prime asymptotic symmetry and τ-weighted splitting maps.
