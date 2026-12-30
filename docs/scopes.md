@@ -4,10 +4,9 @@
 
 ## 1. The Asymptotic Scope
 
-The Goldbach counting function $G(N)$ (number of representations of an even $N$ as $p_1 + p_2$)
-and the twin prime counting function $\pi_2(x)$ are both instances of the
-Hardy-Littlewood prime $k$-tuples conjecture.  Their predicted macroscopic scalings share
-the same foundational constant.
+For even $N\ge 4$, let $G(N)$ count **ordered** prime pairs with $p+q=N$,
+counting $p=q$ once. Let $\pi_2(x)$ count primes $p\le x$ with $p+2$ prime.
+The Hardy–Littlewood predictions for these counts share a constant.
 
 **Hardy–Littlewood asymptotic for Goldbach:**
 
@@ -25,8 +24,8 @@ The **Goldbach singular series** absorbs the local deviation:
 
 $$\mathfrak{S}(N) = 2 C_2 \prod_{\substack{p \mid N \\ p > 2}} \frac{p-1}{p-2}$$
 
-so that $G(N) \sim \mathfrak{S}(N) \cdot N / (\ln N)^2$.  After stripping off the local
-$N$-dependent factors the "base rate" is simply the twin prime rate scaled by $2$.
+Removing the odd-divisor multipliers from the predicted Goldbach main term
+leaves $2C_2 N/(\ln N)^2$, the twin-prime prediction at $x=N$.
 
 ---
 
@@ -37,30 +36,22 @@ Both problems are affine 2-tuple prime searches:
 | Problem | Relation | Constraint |
 |---------|----------|------------|
 | Goldbach (sum) | $p_2 = N - p_1$ | $p_1, p_2$ prime, $N$ fixed even |
-| Twin primes (difference) | $p_2 = p_1 + 2$ | $p_1, p_2$ prime, unbounded |
+| Twin primes (difference) | $p_2 = p_1 + 2$ | $p_1, p_2$ prime, $p_1\le x$ |
 
-In the circle method / sieve framework the probabilistic cost of avoiding composite residues
-at each prime $q$ is:
+For primes $q\nmid N$ both problems have the same normalized local factor.
 
 $$\rho_{\text{Goldbach}}(q) = \rho_{\text{twin}}(q) = 1 - \frac{1}{(q-1)^2}, \quad q \nmid N$$
 
-The only divergence is the **interference factor** at primes $q \mid N$, which contributes
-the $\frac{q-1}{q-2}$ multiplier in $\mathfrak{S}(N)$.  Remove those factors and
-$G(N)$ reduces exactly to the twin prime baseline.
+At $q=2$ both factors equal $2$. At each odd $q\mid N$ the Goldbach
+factor is larger by a multiplier $(q-1)/(q-2)$.
 
 ---
 
-## 3. Why an Exact Function Fails
+## 3. The Shared Constant and Exact Counts
 
-The macroscopic scaling coincides but the microscopic placement cannot be reconstructed
-from twin primes alone for two boundary reasons:
-
-1. **Goldbach is finite:** the search lives in $[3, N/2]$.
-2. **Twin primes are infinite:** no upper bound on pair sizes.
-
-The probability densities agree; the indicator functions do not.  Any exact formula
-would require solving the full distribution of primes in short intervals — which is
-neither known nor expected to be expressible in closed form.
+The common factor describes the predicted main terms. The actual counts can
+differ even when the twin count stays fixed. For instance, $\pi_2(5)=\pi_2(6)=2$,
+while $G(10)=3$ and $G(12)=2$. Section 5 uses the same pairs with signed weights.
 
 ---
 
@@ -77,29 +68,31 @@ The integral is split into:
 
 $$G(N) = \underbrace{\int_{\mathfrak{M}} S(\alpha)^2 e^{-2\pi i N\alpha}\,d\alpha}_{\text{major arcs}} \;+\; \underbrace{\int_{\mathfrak{m}} S(\alpha)^2 e^{-2\pi i N\alpha}\,d\alpha}_{\text{minor arcs}}$$
 
-**Major arcs** $\mathfrak{M}$ — centered on rationals $a/q$ with small $q$ — produce
-$\mathfrak{S}(N) \cdot N / (\ln N)^2$.  The singular series emerges as the product over
-primes of local densities:
+The **major arcs** $\mathfrak{M}$ near rationals with small denominators
+lead to the predicted main term in §4.3. Modulo $p$, the first summand
+must avoid $0$ and $N$ for both summands to be units. These residues
+coincide exactly when $p\mid N$. Dividing the allowed fraction by
+$(1-1/p)^2$ gives
 
 $$\mathfrak{S}(N) = \prod_{p} \beta_p(N), \qquad
 \beta_p(N) = \begin{cases}
-\dfrac{p(p-1)}{(p-2)^2} \cdot \dfrac{p-1}{p-2} & p \mid N \\[6pt]
-\dfrac{p(p-1)}{(p-2)^2} & p \nmid N, \; p > 2
+\dfrac{p}{p-1} & p \mid N \\[6pt]
+\dfrac{p(p-2)}{(p-1)^2} & p \nmid N
 \end{cases}$$
 
-**Minor arcs** $\mathfrak{m}$ — everything else — contribute an error term $E(N)$
-that is $O(N (\ln N)^{-A})$ conditionally on GRH.
+In particular $\beta_2(N)=2$. The **minor arcs** $\mathfrak{m}$ form the
+complement. The exact split gives no pointwise error estimate on its own.
 
 ### 4.2 Dirichlet Series Expansion
 
-The generating Dirichlet series associated with $G(N)$ has formal Euler product:
+For $\Re(s)>2$, absolute convergence allows us to group ordered prime pairs by sum.
 
-$$\mathcal{G}(s) = \sum_{N \text{ even}} G(N) N^{-s}
-\;\asymp\; \left(\sum_{p} p^{-s}\right)^2
-\;\sim\; \left(-\frac{d}{ds} \ln \zeta(s) - 1\right)^2$$
+$$\mathcal{G}(s)=\sum_{\substack{N\ge 4\\2\mid N}}G(N)N^{-s}
+=\sum_{\substack{p,q\ \mathrm{prime}\\2\mid(p+q)}}(p+q)^{-s}.$$
 
-The twin prime Dirichlet series satisfies the analogous factorization with the
-shift operator $p \mapsto p+2$; the ratio of the two is controlled by $C_2$.
+Squaring $\sum_p p^{-s}$ groups pairs by their product $pq$. The additive
+convolution here comes from squaring the Fourier sum in §4.1. Neither
+operation gives an Euler product for the fixed gap $q-p=2$.
 
 ### 4.3 Scope of Asymptotic Validity
 
@@ -227,32 +220,34 @@ The right-hand side varies with $N$.
 
 | Script | Role in this scope |
 |--------|--------------------|
+| `scripts/little_brun.py` | Ordered counts and the Fourier identity in §4.1 |
 | `modules/modular_forms/05_ramanujan_tau.py` | Computes $\tau(n)$ needed for $G_\tau$ and $\Pi_\tau$ |
 | `modules/modular_forms/03_modular_discriminant.py` | $\Delta(\tau) = \sum \tau(n) q^n$ — the generating form |
-| `modules/arithmetic_functions/07_euler_product.py` | Euler product for $\zeta(s)$; replace with $L(s,\Delta)$ for the τ-version |
-| `modules/modular_forms/04_niebur_1975_formula.py` | Kloosterman–Bessel method generalizes to $L(s,\Delta)$ coefficients |
-| `modules/arithmetic_functions/09_prime_power_padic.py` | $v_p$ needed for the local factors in $\mathfrak{S}(N)$ and $\mathfrak{S}_\tau(N)$ |
-| `modules/counting/10_coprime_pairs.py` | Euler φ sieve underlies the local density $\beta_p(N)$ computation |
-| `modules/diophantine/12_lychrel_diophantine.py` | Primitive root anticomplement structure is the finite-field shadow of the local factor $\frac{p-1}{p-2}$ in $\mathfrak{S}(N)$ |
+| `modules/arithmetic_functions/07_euler_product.py` | Computes a truncated product for $\zeta(s)$. The local factors for $L(s,\Delta)$ are given in §5.2 |
+| `modules/modular_forms/04_niebur_1975_formula.py` | Computes a truncated series for coefficients of $j$. Use the $\Delta$ recurrence for the weights in §5 |
+| `modules/arithmetic_functions/09_prime_power_padic.py` | The test $v_p(N)>0$ selects the divisor case of $\beta_p(N)$ |
+| `modules/counting/10_coprime_pairs.py` | Counts coprime pairs. The residue count in §4.1 gives $\beta_p(N)$ directly |
+| `modules/diophantine/12_lychrel_diophantine.py` | Generates trajectories for the exploratory comparison in §7 |
 
 ---
 
 ## 7. Open Computational Directions
 
-1. **Implement $G_\tau(N)$ directly** — tabulate for even $N \leq 10^4$, plot
-   $G_\tau(N)/N^{11}$ and verify convergence to $2C_2^{(\tau)} \mathfrak{S}_\tau(N)/(\ln N)^2$.
+1. **Check the signed sums** for even $4\le N\le 10^4$ using
+   `tau_values_up_to` and the prime sieve. Include the diagonal once and
+   reproduce the two examples in §5.1.
 
-2. **Compute $C_2^{(\tau)}$ numerically** — truncated Euler product over primes $p \leq P$
-   using `tau_values_up_to(P)` from `modules/modular_forms/05_ramanujan_tau.py`.
+2. **Check the identity in §5.3** at several cutoffs. Accumulate $A_X$ and
+   $B_X$ in exact integers, compare their sums of squares and check
+   $B_X(2)=\Pi_\tau(X-2)$ for $X\ge4$.
 
-3. **Plot the splitting ratio** $G_\tau(N) / G(N)$ against $N^{11}$ to isolate the
-   τ-eigenvalue contribution and compare to the Deligne bound.
+3. **Plot the signed average** $G_\tau(N)/(N^{11}G(N))$ where $G(N)>0$.
+   Check the bounds in §5.2 and report any targets with no pairs separately.
 
-4. **Extend to $\tau^k$-weights** — $\sum_{p+q=N} \tau(p)^k \tau(q)^k$ is the
-   Goldbach analogue of the $k$-th moment of the Satake parameters; connects to
-   symmetric power L-functions $\text{Sym}^k L(s, \Delta)$.
+4. **Extend to $\tau^k$-weights** for positive integers $k$. Compare odd and
+   even powers on the same pairs. For a first comparison with symmetric
+   powers, the normalized symmetric-square trace at $p$ is $\lambda(p)^2-1$.
 
-5. **Lychrel–Goldbach bridge** — since the local factor $\frac{p-1}{p-2}$ in $\mathfrak{S}(N)$
-   equals the ratio of primitive root density corrections in `modules/diophantine/12_lychrel_diophantine.py`,
-   one can study whether Lychrel trajectory lengths in base $p$ correlate with the
-   magnitude of the local Goldbach amplification at that prime.
+5. **Lychrel–Goldbach bridge** — test whether trajectory lengths in base $p$
+   correlate with the local multiplier $(p-1)/(p-2)$ for odd primes $p$.
+   Treat this as an exploratory question and account for the dependence on $p$.
